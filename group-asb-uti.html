@@ -130,7 +130,7 @@
         <a class="pill" href="./members.html">Members</a>
         <a class="pill" href="./resources.html">Resources</a>
         <a class="pill" href="./projects.html">Projects</a>
-        <a class="pill pill-primary" href="mailto:hello@example.org">Contact</a>
+        <a class="pill pill-primary" href="#" data-contact data-u="sathyavani81" data-d="gmail.com">Contact</a>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"></button>
       </nav>
     </div>
@@ -188,5 +188,10 @@
       });
     }());
   </script>
+<script>
+document.querySelectorAll('a[data-contact]').forEach(function (a) {
+  a.href = 'mail' + 'to:' + a.dataset.u + '@' + a.dataset.d;
+});
+</script>
 </body>
 </html>
