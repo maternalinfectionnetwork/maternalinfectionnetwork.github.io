@@ -202,6 +202,14 @@
       gap: var(--space-4);
     }
 
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+    @media (max-width: 1100px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .grid-4 { grid-template-columns: 1fr; } }
+
     .member-card {
       display: flex;
       flex-direction: column;
@@ -300,8 +308,7 @@
       <span class="tag">Members</span>
       <h1>Network Members</h1>
       <p style="margin-top:1rem; max-width:60ch;">
-        The network is in its early stages. This page will grow as steering group members,
-        collaborators and partner institutions are confirmed.
+        The Maternal Infection Network brings together around 30 clinicians and researchers from 18 NHS trusts, spanning microbiology, infectious diseases, obstetrics and clinical pharmacology. New members are always welcome &ndash; please get in touch.
       </p>
     </section>
 
@@ -311,7 +318,7 @@
         The Maternal Infection Network is led collaboratively by eight Co-Chairs, who between them co-lead the network&rsquo;s four working groups.
       </p>
 
-      <div class="grid-3">
+      <div class="grid-4">
 
         <article class="card member-card" id="vani-subbarao">
           <img class="member-photo" src="images/vani-subbarao.jpg" alt="Dr Sathyavani Subbarao">
