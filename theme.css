@@ -1,0 +1,24 @@
+:root, [data-theme="light"] {
+  --color-bg: #fbf7f8; --color-surface: #ffffff; --color-surface-2: #f6e9ee; --color-surface-3: #efeaf6; --color-surface-4: #eef4ef;
+  --color-border: #e8dce2; --color-divider: #efe4e9; --color-text: #2b1f27; --color-text-muted: #6b5a64;
+  --color-primary: #7a2e5f; --color-primary-hover: #5f2149; --color-accent: #d9778f; --color-warm: #f2b8a2; --color-lilac: #c9b6e4;
+}
+.hero-art::before { background: color-mix(in srgb, #f2b8a2 45%, transparent) !important; }
+.hero-art::after  { background: color-mix(in srgb, #c9b6e4 45%, transparent) !important; }
+.group-card { border-top: 5px solid var(--g); }
+.soft-green  { --g: #8fb9a8; background: color-mix(in srgb, #8fb9a8 14%, var(--color-surface)) !important; }
+.soft-blue2  { --g: #c9a0dc; background: color-mix(in srgb, #c9a0dc 14%, var(--color-surface)) !important; }
+.soft-yellow { --g: #e7a08b; background: color-mix(in srgb, #e7a08b 14%, var(--color-surface)) !important; }
+.soft-pink   { --g: #9fb7d9; background: color-mix(in srgb, #9fb7d9 14%, var(--color-surface)) !important; }
+.tag { background: color-mix(in srgb, var(--color-primary) 9%, var(--color-surface)) !important; color: var(--color-primary); border-color: color-mix(in srgb, var(--color-primary) 25%, transparent) !important; }
+a.card:hover, .group-card:hover { box-shadow: var(--shadow-md); }
+/* Header: larger network name */
+.brand-copy strong { font-family: var(--font-display); font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem) !important; line-height: 1.1; color: var(--color-primary); }
+.brand-copy span { font-size: var(--text-sm) !important; margin-top: .15rem; }
+.brand-icon { width: 3.4rem !important; height: 3.4rem !important; background: linear-gradient(135deg, var(--color-accent), var(--color-primary)) !important; color: #fff !important; }
+@media (min-width: 1100px) { .nav { flex-wrap: nowrap !important; } .pill { padding: 0 .9rem !important; } }
+.pill { white-space: nowrap; }
+.brand-copy strong { white-space: nowrap; }
+@media (min-width: 1100px) { .nav { gap: .5rem !important; } }
+.theme-toggle { flex-shrink: 0; min-width: 44px; padding: 0 !important; }
+@media (max-width: 1399px) { .brand-copy span { display: none !important; } }
