@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Maternal Infection Network</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root,
+    [data-theme="light"] {
+      --text-xs: clamp(.75rem, .7rem + .25vw, .875rem);
+      --text-sm: clamp(.875rem, .8rem + .35vw, 1rem);
+      --text-base: clamp(1rem, .95rem + .25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + .75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.2rem);
+      --space-3: .75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --color-bg: #fffaf7;
+      --color-surface: #ffffff;
+      --color-surface-2: #fff1ea;
+      --color-border: #eaded5;
+      --color-divider: #efe5de;
+      --color-text: #2a2420;
+      --color-text-muted: #6f655f;
+      --color-text-inverse: #fffdfa;
+      --color-primary: #0b7771;
+      --color-primary-hover: #085f5a;
+      --color-warm: #f3c364;
+      --color-accent: #ea8ca8;
+      --shadow-sm: 0 4px 14px rgba(70, 45, 30, .06);
+      --radius-md: .95rem;
+      --radius-lg: 1.35rem;
+      --radius-full: 9999px;
+      --font-body: 'Manrope', Inter, sans-serif;
+      --font-display: 'Newsreader', Georgia, serif;
+      --content: 980px;
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #171412;
+      --color-surface: #221d1a;
+      --color-surface-2: #2f2422;
+      --color-border: #3a322d;
+      --color-divider: #2b2522;
+      --color-text: #f0e7df;
+      --color-text-muted: #c3b5ab;
+      --color-text-inverse: #171412;
+      --color-primary: #5cbdb3;
+      --color-primary-hover: #7fd0c8;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --color-bg: #171412;
+        --color-surface: #221d1a;
+        --color-surface-2: #2f2422;
+        --color-border: #3a322d;
+        --color-divider: #2b2522;
+        --color-text: #f0e7df;
+        --color-text-muted: #c3b5ab;
+        --color-text-inverse: #171412;
+        --color-primary: #5cbdb3;
+        --color-primary-hover: #7fd0c8;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.65;
+      color: var(--color-text);
+      background: linear-gradient(180deg, #fffdfb 0%, var(--color-bg) 50%, var(--color-bg) 100%);
+      background-color: var(--color-bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(calc(100% - 2rem), var(--content)); margin: 0 auto; }
+    .site-header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--color-bg) 90%, transparent); border-bottom: 1px solid var(--color-divider); }
+    .site-header-inner { width: min(calc(100% - 2rem), var(--content)); margin: 0 auto; padding: 1rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .85rem; text-decoration: none; }
+    .brand-icon { width: 3rem; height: 3rem; border-radius: 1rem; background: linear-gradient(135deg, var(--color-warm), var(--color-accent)); display: grid; place-items: center; box-shadow: var(--shadow-sm); color: #31231a; }
+    .brand-copy strong { display: block; font-size: var(--text-sm); }
+    .brand-copy span { display: block; font-size: var(--text-xs); color: var(--color-text-muted); }
+    .nav { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+    .pill, .theme-toggle { min-height: 44px; padding: 0 1rem; border-radius: var(--radius-full); display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-border); background: var(--color-surface); }
+    .pill-primary { background: var(--color-primary); color: var(--color-text-inverse); border-color: transparent; }
+    .pill-primary:hover { background: var(--color-primary-hover); }
+    main { padding: var(--space-10) 0; }
+    .section { padding: var(--space-8) 0; }
+    .section + .section { border-top: 1px solid var(--color-divider); }
+    h1, h2, h3 { margin: 0; line-height: 1.08; }
+    h1, h2 { font-family: var(--font-display); }
+    h1 { font-size: clamp(2rem, 1.2rem + 2vw, 3.5rem); }
+    h2 { font-size: var(--text-xl); }
+    h3 { font-size: var(--text-lg); }
+    p { margin: 0; color: var(--color-text-muted); }
+    .tag { display: inline-flex; padding: .35rem .7rem; border-radius: var(--radius-full); font-size: var(--text-xs); background: var(--color-surface-2); border: 1px solid var(--color-border); margin-bottom: .9rem; }
+    .card { display:block; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); margin-top: var(--space-4); }
+    .footer { padding: var(--space-8) 0 var(--space-12); color: var(--color-text-muted); }
+    @media (max-width: 900px) { .site-header-inner { flex-direction: column; align-items: flex-start; } }
+  </style>
+  <link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="./index.html" aria-label="Maternal Infection Network home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 20.5C10.3 16.6 12.8 13.8 14 12.8C15.3 13.8 17.8 16.6 20 20.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            <path d="M10.2 9.2C10.2 7.1 11.9 5.4 14 5.4C16.1 5.4 17.8 7.1 17.8 9.2C17.8 11.3 16.1 13 14 13C11.9 13 10.2 11.3 10.2 9.2Z" stroke="currentColor" stroke-width="1.9" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Maternal Infection Network</strong>
+          <span>Collaborative research, resources and working groups</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a class="pill" href="./about.html">About</a>
+        <a class="pill" href="./working-groups.html">Working groups</a>
+        <a class="pill" href="./members.html">Steering group</a>
+        <a class="pill" href="./resources.html">Resources</a>
+        <a class="pill" href="./projects.html">Projects</a>
+        <a class="pill pill-primary" href="#" data-contact data-u="sathyavani81" data-d="gmail.com">Contact</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <span class="tag">About</span>
+      <h1>Why the network exists</h1>
+      <p style="margin-top:1rem;max-width:65ch;">Infection is one of the commonest reasons for women to become unwell in pregnancy and after birth, and antibiotics are among the medicines most often given to them. Yet much of how we diagnose, prevent and treat these infections rests on limited, and often old, evidence. The Maternal Infection Network brings together clinicians and researchers across the UK to change that.</p>
+    </section>
+
+    <section class="section about-body">
+      <article class="card">
+        <h2>Infection remains a major cause of harm</h2>
+        <p>A World Health Organization study of hospitals in 52 countries found that around 70 in every 1,000 women giving birth were admitted with an infection, and around 11 in every 1,000 had an infection that led to death or a near-miss<sup><a href="#ref1">1</a></sup>. In the UK, the national confidential enquiries into maternal deaths continue to review deaths from infection and to call for faster access to antibiotics<sup><a href="#ref2">2</a></sup>.</p>
+      </article>
+
+      <article class="card">
+        <h2>Pregnant and breastfeeding women are left out of research</h2>
+        <p>More than nine in ten women take at least one medicine during pregnancy or breastfeeding, yet they are routinely excluded from clinical trials<sup><a href="#ref3">3</a></sup>. As a result, they and their clinicians usually rely on data from non-pregnant adults about the dose, safety and effectiveness of the medicines they are given<sup><a href="#ref4">4</a></sup>. Only around one in ten medicines is thought to have enough data to support safe and effective use in pregnancy<sup><a href="#ref5">5</a></sup>.</p>
+      </article>
+
+      <article class="card">
+        <h2>We know little about how antibiotics behave in pregnancy</h2>
+        <p>Around a third of pregnant women receive an antimicrobial<sup><a href="#ref6">6</a></sup>. Pregnancy changes how the body handles medicines, including how widely they spread through the body and how quickly the kidneys clear them, so standard doses may not reach the levels needed to treat infection<sup><a href="#ref6">6</a></sup><sup><a href="#ref8">8</a></sup>. A recent systematic review found very few pharmacokinetic studies in pregnancy for antimicrobials other than penicillins and cephalosporins; for most, there are no data at all<sup><a href="#ref7">7</a></sup>.</p>
+      </article>
+
+      <article class="card">
+        <h2>Routine practice rests on old studies</h2>
+        <p>Screening and treating asymptomatic bacteriuria is a clear example. The trials behind it were mostly carried out decades ago, and a Cochrane review rates the evidence that treatment prevents kidney infection, preterm birth or low birthweight as low certainty<sup><a href="#ref9">9</a></sup>. A more recent Dutch study found the risk of kidney infection in untreated women to be low, and questioned whether routine screening and treatment is still justified<sup><a href="#ref10">10</a></sup>.</p>
+      </article>
+
+      <article class="card">
+        <h2>Antibiotics have costs as well as benefits</h2>
+        <p>Antibiotics are given in up to 40% of births, and exposure around birth alters the baby&rsquo;s developing gut microbiome<sup><a href="#ref11">11</a></sup>. Antibiotics also add to antimicrobial resistance, including the build-up of resistance genes in the gut. The term &lsquo;microbiotoxicity&rsquo; describes these unintended harms to the microbiome, and offers a framework for weighing them against the benefits of treatment<sup><a href="#ref12">12</a></sup>. Getting antibiotic use right in pregnancy matters for two patients at once.</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <article class="card">
+        <h2>What we are doing about it</h2>
+        <ul style="margin-top:1rem;">
+          <li>Bringing together infection specialists, obstetricians, pharmacologists and researchers across the UK.</li>
+          <li>Sharing practice between units, and identifying where it varies and why.</li>
+          <li>Generating new data, starting with a national audit of bacteraemia in pregnancy.</li>
+          <li>Building the collaborations needed for pharmacokinetic studies and clinical trials in pregnancy and breastfeeding.</li>
+          <li>Questioning long-standing practice where the evidence is weak.</li>
+        </ul>
+        <p style="margin-top:1rem;"><a class="pill pill-primary" href="./working-groups.html">See our working groups</a></p>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>References</h2>
+      <ol class="ref-list">
+          <li id="ref1">WHO Global Maternal Sepsis Study (GLOSS) Research Group. Frequency and management of maternal infection in health facilities in 52 countries (GLOSS): a 1-week inception cohort study. <em>Lancet Glob Health</em> 2020;8(5):e661&ndash;71. <a href="https://doi.org/10.1016/S2214-109X(20)30109-1" target="_blank" rel="noopener">Link</a></li>
+          <li id="ref2">Felker A, Patel R, Kotnis R, Kenyon S, Knight M (Eds.) on behalf of MBRRACE-UK. <em>Saving Lives, Improving Mothers&rsquo; Care 2025.</em> Oxford: National Perinatal Epidemiology Unit, University of Oxford, 2025. <a href="https://doi.org/10.5287/ora-4javr692x" target="_blank" rel="noopener">Link</a></li>
+          <li id="ref3">Task Force on Research Specific to Pregnant Women and Lactating Women (PRGLAC). <em>Report to the Secretary, Health and Human Services, and Congress.</em> 2018. <a href="https://www.nichd.nih.gov/about/advisory/PRGLAC" target="_blank" rel="noopener">Link</a></li>
+          <li id="ref4">National Academies of Sciences, Engineering, and Medicine. <em>Advancing Clinical Research with Pregnant and Lactating Populations: Overcoming Real and Perceived Liability Risks.</em> Washington, DC: National Academies Press, 2024. <a href="https://www.nationalacademies.org/news/2024/04/urgent-action-needed-from-nih-fda-congress-and-hhs-to-improve-inclusion-of-pregnant-and-lactating-women-in-clinical-trials-says-new-report" target="_blank" rel="noopener">Link</a></li>
+          <li id="ref5">Bookstaver PB, Bland CM, Griffin B, et al. A review of antibiotic use in pregnancy. <em>Pharmacotherapy</em> 2015;35(11):1052&ndash;62. <a href="https://doi.org/10.1002/phar.1649" target="_blank" rel="noopener">Link</a></li>
+          <li id="ref6">Hesse MR, Prins JR, Lub-de Hooge MN, et al. Pharmacokinetics and target attainment of antimicrobial drugs throughout pregnancy: part I&mdash;penicillins. <em>Clin Pharmacokinet</em> 2023;62:221&ndash;47. <a href="https://doi.org/10.1007/s40262-023-01211-z" target="_blank" rel="noopener">Link</a></li>
+          <li id="ref7">Groen F, Prins JR, Lub-de Hooge MN, et al. The pharmacokinetics and target attainment of antimicrobial drugs throughout pregnancy: part III&mdash;non-penicillin and non-cephalosporin drugs. <em>Clin Pharmacokinet</em> 2023;62:399&ndash;434. <a href="https://doi.org/10.1007/s40262-023-01226-6" target="_blank" rel="noopener">Link</a></li>
+          <li id="ref8">Hazenberg P, Navaratnam K, Busuulwa P, Waitt C. Anti-infective dosing in special populations: pregnancy. <em>Clin Pharmacol Ther</em> 2021;109(4):977&ndash;86. <a href="https://livrepository.liverpool.ac.uk/3115333/" target="_blank" rel="noopener">Link</a></li>
+          <li id="ref9">Smaill FM, Vazquez JC. Antibiotics for asymptomatic bacteriuria in pregnancy. <em>Cochrane Database Syst Rev</em> 2019;(11):CD000490. <a href="https://doi.org/10.1002/14651858.CD000490.pub4" target="_blank" rel="noopener">Link</a></li>
+          <li id="ref10">Kazemier BM, Koningstein FN, Schneeberger C, et al. Maternal and neonatal consequences of treated and untreated asymptomatic bacteriuria in pregnancy: a prospective cohort study with an embedded randomised controlled trial. <em>Lancet Infect Dis</em> 2015;15(11):1324&ndash;33. <a href="https://doi.org/10.1016/S1473-3099(15)00070-5" target="_blank" rel="noopener">Link</a></li>
+          <li id="ref11">Zimmermann P, Curtis N. Effect of intrapartum antibiotics on the intestinal microbiota of infants: a systematic review. <em>Arch Dis Child Fetal Neonatal Ed</em> 2020;105(2):201&ndash;8. <a href="https://fn.bmj.com/content/105/2/201" target="_blank" rel="noopener">Link</a></li>
+          <li id="ref12">Theodosiou AA, Jones CE, Read RC, Bogaert D. Microbiotoxicity: antibiotic usage and its unintended harm to the microbiome. <em>Curr Opin Infect Dis</em> 2023;36(5):371&ndash;8. <a href="https://doi.org/10.1097/QCO.0000000000000945" target="_blank" rel="noopener">Link</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>&copy; 2026 Maternal Infection Network.</p>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.querySelector('[data-theme-toggle]');
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+
+      function iconFor(mode) {
+        return mode === 'dark'
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+      }
+
+      toggle.innerHTML = iconFor(theme);
+      toggle.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode');
+
+      toggle.addEventListener('click', function () {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        toggle.innerHTML = iconFor(theme);
+        toggle.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode');
+      });
+    }());
+  </script>
+<script>
+document.querySelectorAll('a[data-contact]').forEach(function (a) {
+  a.href = 'mail' + 'to:' + a.dataset.u + '@' + a.dataset.d;
+});
+</script>
+</body>
+</html>

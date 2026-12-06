@@ -54,3 +54,17 @@ html[data-theme="dark"] { --color-text-inverse: #ffffff; --color-text-faint: #9a
 
 /* Bigger network name on larger screens */
 .brand-copy strong { font-size: clamp(1.35rem, 0.85rem + 1.6vw, 2.2rem) !important; }
+
+/* About page */
+.about-body { display: grid; gap: var(--space-4); }
+.about-body .card p, .about-body .card h2 + p { margin-top: .8rem; max-width: 75ch; line-height: 1.65; }
+.about-body h2 { font-size: 1.35rem; }
+sup a { text-decoration: none; color: var(--color-primary); font-weight: 600; padding: 0 .1em; }
+.ref-list { margin-top: 1rem; padding-left: 1.4rem; font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; }
+.ref-list li { margin-bottom: .6rem; }
+.ref-list a { color: var(--color-primary); }
+@media (min-width: 900px) and (max-width: 1499px) {
+  .nav { gap: .35rem !important; }
+  .pill { padding: 0 .7rem !important; font-size: .95rem; }
+  .brand-copy strong { font-size: clamp(1.3rem, 0.6rem + 1.3vw, 1.9rem) !important; }
+}
