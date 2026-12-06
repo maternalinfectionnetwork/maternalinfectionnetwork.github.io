@@ -39,3 +39,18 @@ a.card:hover, .group-card:hover { box-shadow: var(--shadow-md); }
 .member-more summary { margin-top: .8rem; cursor: pointer; color: var(--color-primary); font-weight: 600; font-size: var(--text-sm); }
 @media (max-width: 900px) { .members-grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .member-card { grid-template-columns: 1fr; } .member-card .member-photo, .member-card .member-photo-placeholder { width: 100%; max-width: 260px; } }
+
+/* Button text always white on plum */
+:root, [data-theme="light"] { --color-text-inverse: #ffffff; }
+
+/* Always light: phones in dark mode get the same plum and blush look */
+html[data-theme="dark"], html:not([data-theme]) {
+  --color-bg: #fbf7f8; --color-surface: #ffffff; --color-surface-2: #f6e9ee; --color-surface-3: #efeaf6; --color-surface-4: #eef4ef;
+  --color-border: #e8dce2; --color-divider: #efe4e9; --color-text: #2b1f27; --color-text-muted: #6b5a64;
+  --color-primary: #7a2e5f; --color-primary-hover: #5f2149; --color-accent: #d9778f; --color-warm: #f2b8a2; --color-lilac: #c9b6e4;
+}
+html[data-theme="dark"] { --color-text-inverse: #ffffff; --color-text-faint: #9a8f88; color-scheme: light; }
+.theme-toggle { display: none !important; }
+
+/* Bigger network name on larger screens */
+.brand-copy strong { font-size: clamp(1.35rem, 0.85rem + 1.6vw, 2.2rem) !important; }
